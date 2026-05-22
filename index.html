@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blush & Bloom</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="header">
+    <a class="logo" href="#home">Blush <span>&</span> Bloom</a>
+
+    <nav class="nav" id="nav">
+      <a href="#home">Home</a>
+      <a href="#shop">Shop</a>
+      <a href="#categories">Categories</a>
+      <a href="#journal">Journal</a>
+    </nav>
+
+    <div class="icons">
+      <button id="searchBtn" class="icon-btn" aria-label="Search">⌕</button>
+
+      <button id="cartBtn" class="bag-btn" aria-label="Open shopping bag">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M6 8h12l-1 12H7L6 8Z"></path>
+          <path d="M9 8V6a3 3 0 0 1 6 0v2"></path>
+        </svg>
+        <span id="cartCount">0</span>
+      </button>
+
+      <button class="menu" id="menuBtn" aria-label="Open menu">☰</button>
+    </div>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <p class="eyebrow">New season · quietly radiant</p>
+      <h1>Skincare that <em>whispers</em>, not shouts.</h1>
+      <p>A devotional collection of cleansers, serums and creams made for soft, glowing mornings.</p>
+      <a href="#shop" class="btn">Shop ritual</a>
+    </div>
+  </section>
+
+  <section class="categories" id="categories">
+    <div class="section-head">
+      <h2>Shop by ritual.</h2>
+      <p>Five quiet steps. One luminous result.</p>
+    </div>
+    <div class="category-grid" id="categoryGrid"></div>
+  </section>
+
+  <section class="shop" id="shop">
+    <aside class="filters">
+      <h3>Category</h3>
+      <button class="filter active" data-category="all">All products</button>
+      <button class="filter" data-category="Cleansers">Cleansers</button>
+      <button class="filter" data-category="Moisturizers">Moisturizers</button>
+      <button class="filter" data-category="Serums">Serums</button>
+      <button class="filter" data-category="Sunscreens">Sunscreens</button>
+      <button class="filter" data-category="Face Masks">Face Masks</button>
+
+      <h3>Search</h3>
+      <input id="searchInput" type="text" placeholder="Search products..." />
+
+      <h3>Max price · ₹<span id="priceLabel">5000</span></h3>
+      <input id="priceRange" type="range" min="1000" max="5000" value="5000" />
+    </aside>
+
+    <main>
+      <p class="count" id="productCount"></p>
+      <div class="product-grid" id="productGrid"></div>
+    </main>
+  </section>
+
+  <section class="journal" id="journal">
+    <div>
+      <p class="eyebrow">Our journal</p>
+      <h2>Slow beauty, softly made.</h2>
+      <p>
+       In a world that moves too quickly, beauty becomes a reason to slow down. Each ritual is an invitation to pause, to reconnect, and to care for yourself with quiet intention. 
+       At Blush & Bloom, luxury is found in these gentle moments—where softness meets radiance, and every step of your skincare journey feels like a calm, lingering exhale.
+      </p>
+    </div>
+  </section>
+
+  <div class="modal" id="productModal">
+    <div class="modal-card">
+      <button class="close" onclick="closeProduct()" aria-label="Close product">×</button>
+      <img id="modalImg" alt="" />
+      <div class="modal-info">
+        <p class="eyebrow" id="modalCat"></p>
+        <h2 id="modalName"></h2>
+        <p id="modalDesc"></p>
+        <p class="rating">★ 4.8 · 128 reviews</p>
+        <h3 id="modalPrice"></h3>
+        <button class="btn" id="modalAdd">Add to bag</button>
+      </div>
+    </div>
+  </div>
+
+  <aside class="cart" id="cart">
+    <div class="cart-head">
+      <div>
+        <p class="eyebrow">Your bag</p>
+        <h2><span id="bagItems">0</span> items</h2>
+      </div>
+      <button onclick="toggleCart(false)" aria-label="Close cart">×</button>
+    </div>
+
+    <div id="cartItems"></div>
+
+    <div class="cart-total">
+      <p>Subtotal <span id="subtotal">₹0</span></p>
+      <p>Shipping <span id="shipping">Free</span></p>
+      <h3>Total <span id="total">₹0</span></h3>
+      <button class="btn checkout-btn" onclick="checkout()">Proceed to checkout</button>
+      <small>Secure mock checkout · no card required</small>
+    </div>
+  </aside>
+
+  <script src="script.js"></script>
+</body>
+</html>
